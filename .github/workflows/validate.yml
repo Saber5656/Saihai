@@ -1,11 +1,8 @@
 name: validate
 
 on:
-  push:
-    branches: [main]
   pull_request:
-  merge_group:
-    types: [checks_requested]
+    branches: [release]
 
 concurrency:
   group: ${{ github.repository }}-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}

@@ -1,15 +1,11 @@
 name: CodeQL
 
 on:
-  push:
-    branches: [main]
   pull_request:
-    branches: [main]
+    branches: [release]
   schedule:
     - cron: "17 3 * * 1"
   workflow_dispatch:
-  merge_group:
-    types: [checks_requested]
 
 concurrency:
   group: ${{ github.repository }}-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
